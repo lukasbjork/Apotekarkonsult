@@ -1,0 +1,133 @@
+---
+import { NAV, SITE } from '../lib/site';
+import Logo from './Logo.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  return href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-blad/60 bg-benvit/90 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-content items-center justify-between gap-6 px-5 sm:px-8">
+    <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE.name} – till startsidan`}>
+      <Logo />
+      <span class="font-display text-lg leading-tight font-semibold text-flaska-mork sm:text-xl">
+        Apotekar <span class="text-flaska">Konsult</span>
+      </span>
+    </a>
+
+    <nav aria-label="Huvudmeny" class="hidden items-center gap-8 md:flex">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'text-[0.95rem] font-medium transition-colors hover:text-flaska',
+            isActive(item.href) ? 'text-flaska underline decoration-blad decoration-2 underline-offset-8' : 'text-ink',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/kontakt/"
+        class="rounded-full bg-flaska px-5 py-2.5 text-[0.95rem] font-semibold text-white shadow-mjuk transition-colors hover:bg-flaska-mork"
+      >
+        Boka konsultation
+      </a>
+    </nav>
+
+    <button
+      id="meny-knapp"
+      type="button"
+      class="group -mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-flaska-mork md:hidden"
+      aria-expanded="false"
+      aria-controls="mobilmeny"
+    >
+      <span class="sr-only">Öppna menyn</span>
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        class="group-aria-expanded:hidden"
+      >
+        <path d="M4 7h16M4 12h16M4 17h10"></path>
+      </svg>
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        class="hidden group-aria-expanded:block"
+      >
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobilmeny" hidden class="border-t border-blad/60 bg-benvit px-5 pt-3 pb-6 md:hidden">
+    <nav aria-label="Mobilmeny" class="flex flex-col">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'border-b border-blad/40 py-3.5 text-lg font-medium',
+            isActive(item.href) ? 'text-flaska' : 'text-ink',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/kontakt/"
+        class="mt-5 rounded-full bg-flaska px-5 py-3 text-center font-semibold text-white shadow-mjuk"
+      >
+        Boka kostnadsfri konsultation
+      </a>
+      <a href={`tel:${SITE.phoneHref}`} class="mt-3 py-2 text-center font-semibold text-flaska">
+        Ring {SITE.phone}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('meny-knapp');
+  const panel = document.getElementById('mobilmeny');
+
+  if (button && panel) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('hidden', !open);
+      const label = button.querySelector('.sr-only');
+      if (label) label.textContent = open ? 'Stäng menyn' : 'Öppna menyn';
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,58 @@
+---
+/**
+ * Sidintro för undersidor: brödsmulor, H1 och ingress på salva-bakgrund,
+ * avslutad med Molekylbandet.
+ */
+import type { Crumb } from '../lib/schema';
+import MolekylBand from './MolekylBand.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+}
+
+const { title, lead, crumbs } = Astro.props;
+---
+
+<div class="bg-salva">
+  <div class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    {crumbs && crumbs.length > 0 && (
+      <nav aria-label="Brödsmulor" class="text-sm text-skiffer">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          {crumbs.map((crumb, index) => (
+            <li class="flex items-center gap-1.5">
+              {index > 0 && (
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  class="text-blad"
+                >
+                  <path d="M9 6l6 6-6 6"></path>
+                </svg>
+              )}
+              {index < crumbs.length - 1 ? (
+                <a href={crumb.url} class="font-medium text-flaska underline decoration-blad decoration-2 underline-offset-4 hover:text-flaska-mork">
+                  {crumb.name}
+                </a>
+              ) : (
+                <span aria-current="page">{crumb.name}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <h1 class="mt-6 max-w-3xl text-4xl font-semibold text-flaska-mork sm:text-5xl">
+      {title}
+    </h1>
+    {lead && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-skiffer">{lead}</p>}
+  </div>
+  <MolekylBand class="pb-4" />
+</div>

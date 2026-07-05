@@ -1,0 +1,86 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Vad är skillnaden mellan en enkel och en fördjupad läkemedelsgenomgång?',
+    a: 'En enkel läkemedelsgenomgång kartlägger vilka läkemedel patienten faktiskt använder och fångar uppenbara problem. En fördjupad genomgång görs när problem kvarstår och innebär en systematisk bedömning av varje läkemedels nytta och risk — där gör en apotekares kompetens som störst skillnad.',
+  },
+  {
+    q: 'Hur ofta bör läkemedelshanteringen kvalitetsgranskas?',
+    a: 'En extern kvalitetsgranskning per år är en vanlig och väl beprövad rytm i kommunal vård och omsorg. Resultatet blir dessutom ett bra underlag till den årliga patientsäkerhetsberättelsen.',
+  },
+  {
+    q: 'Vad ingår i en kvalitetsgranskning av läkemedelshanteringen?',
+    a: 'Vi granskar bland annat läkemedelsförråd, förvaring och hållbarhet, narkotikakontroll, delegeringar, ordinationshandlingar, rutiner och följsamhet till dem. Ni får en skriftlig rapport med prioriterad åtgärdslista och erbjudande om uppföljning.',
+  },
+  {
+    q: 'Får en apotekare göra läkemedelsgenomgångar?',
+    a: 'Ja. Läkaren har alltid det medicinska ansvaret, men apotekare är en etablerad del av teamet vid läkemedelsgenomgångar och bidrar med den farmaceutiska analysen — interaktioner, olämpliga läkemedel för äldre och praktiska hanteringsfrågor.',
+  },
+];
+---
+
+<ServicePage
+  title="Läkemedelsgenomgångar & kvalitetsgranskning läkemedel"
+  description="Läkemedelsgenomgångar och extern kvalitetsgranskning av läkemedelshantering för kommuner, vårdboenden och vårdgivare. Konkret åtgärdslista och tryggare vård."
+  h1="Läkemedelsgenomgångar och kvalitetsgranskning av läkemedelshantering"
+  crumbName="Genomgångar & granskning"
+  lead="Äldre med många läkemedel och en läkemedelshantering med många händer — det är där riskerna finns. Vi hjälper er att hitta dem innan de blir avvikelser."
+  benefits={[
+    'Oberoende granskning med färska ögon',
+    'Skriftlig rapport med prioriterad åtgärdslista',
+    'Underlag till patientsäkerhetsberättelsen',
+    'Färre läkemedelsrelaterade avvikelser',
+    'Uppföljning som säkrar att åtgärderna genomförs',
+  ]}
+  faqs={faqs}
+  faqHeading="Vanliga frågor om genomgångar och granskning"
+  relatedSlugs={['utbildning-lakemedelshantering', 'lakemedelsansvarig-apotekare']}
+>
+  <p>
+    Läkemedel är den vanligaste medicinska åtgärden i svensk vård — och samtidigt en av
+    de vanligaste källorna till vårdskador. För kommuner och vårdgivare är två verktyg
+    särskilt effektiva: läkemedelsgenomgångar för den enskilda patienten och
+    kvalitetsgranskning av läkemedelshanteringen på verksamhetsnivå. Vi erbjuder båda,
+    utförda av en legitimerad apotekare med vana från vård och omsorg.
+  </p>
+
+  <h2>Läkemedelsgenomgångar som gör skillnad för patienten</h2>
+  <p>
+    Många äldre använder tio läkemedel eller fler, ofta ordinerade av olika förskrivare
+    vid olika tillfällen. Vid en läkemedelsgenomgång går vi tillsammans med ansvarig
+    läkare och sjuksköterska igenom patientens hela läkemedelslista: Vad används
+    egentligen? Vad gör nytta? Vilka preparat är olämpliga för äldre, vilka interagerar
+    med varandra och vad kan sättas ut eller dosjusteras? Apotekarens farmaceutiska analys
+    ger läkaren ett bättre beslutsunderlag — och patienten en enklare och säkrare
+    behandling.
+  </p>
+
+  <h2>Kvalitetsgranskning av läkemedelshanteringen</h2>
+  <p>
+    På verksamhetsnivå granskar vi hela kedjan från ordination till administrering:
+    läkemedelsförråd och förvaring, narkotikakontroll, delegeringsbeslut,
+    signeringslistor, lokala rutiner och hur väl vardagen faktiskt följer dem.
+    Granskningen görs på plats, i lugnt samarbete med personalen — målet är att stärka,
+    inte att sätta dit någon.
+  </p>
+  <p>
+    Resultatet sammanställs i en tydlig rapport med prioriterad åtgärdslista som fungerar
+    direkt som underlag för medicinskt ansvarig sjuksköterska (MAS), verksamhetschef och
+    patientsäkerhetsberättelse. Vid uppföljningen kontrollerar vi att åtgärderna fått
+    effekt. Behöver personalen stöd i att omsätta rutinerna i praktiken kompletterar
+    många med en <a href="/tjanster/utbildning-lakemedelshantering/">utbildning i läkemedelshantering</a>.
+  </p>
+
+  <h2>För vem?</h2>
+  <p>
+    Tjänsten passar kommunal hälso- och sjukvård, särskilda boenden, hemsjukvård och
+    privata vårdgivare — men även apotek som vill ha en oberoende genomlysning av sin
+    egenkontroll, gärna i kombination med
+    <a href="/tjanster/lakemedelsansvarig-apotekare/">LMA-uppdraget</a>.
+    <a href="/kontakt/">Kontakta oss</a> för ett förslag på upplägg och ett fast pris för
+    er verksamhet.
+  </p>
+</ServicePage>

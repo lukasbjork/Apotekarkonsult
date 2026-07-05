@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MolekylBand from '../components/MolekylBand.astro';
+import { SERVICES } from '../lib/site';
+import { serviceUrl } from '../lib/site';
+---
+
+<BaseLayout
+  title="Sidan hittades inte | Apotekar Konsult"
+  description="Sidan du letar efter finns inte längre eller har flyttat. Hitta rätt via startsidan, våra konsulttjänster eller kontaktsidan för Apotekar Konsult."
+  noindex={true}
+>
+  <section class="mx-auto max-w-content px-5 py-20 text-center sm:px-8 lg:py-28" aria-labelledby="fel-rubrik">
+    <p class="font-display text-7xl font-semibold text-blad sm:text-8xl" aria-hidden="true">404</p>
+    <h1 id="fel-rubrik" class="mt-4 text-3xl font-semibold text-flaska-mork sm:text-4xl">
+      Sidan hittades inte
+    </h1>
+    <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-skiffer">
+      Sidan kan ha flyttat eller aldrig ha funnits. Prova något av alternativen nedan.
+    </p>
+    <MolekylBand class="mx-auto mt-8 max-w-xl" />
+    <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="/"
+        class="rounded-full bg-flaska px-7 py-3.5 font-semibold text-white shadow-lyft transition-colors hover:bg-flaska-mork"
+      >
+        Till startsidan
+      </a>
+      <a
+        href="/kontakt/"
+        class="rounded-full border-2 border-blad px-7 py-3 font-semibold text-flaska transition-colors hover:border-flaska hover:bg-salva"
+      >
+        Kontakta oss
+      </a>
+    </div>
+    <nav aria-label="Tjänster" class="mx-auto mt-12 max-w-lg">
+      <h2 class="text-sm font-semibold tracking-wide text-skiffer uppercase">Letade du efter någon av tjänsterna?</h2>
+      <ul class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        {SERVICES.map((service) => (
+          <li>
+            <a href={serviceUrl(service.slug)} class="font-medium text-flaska underline decoration-blad decoration-2 underline-offset-4 hover:text-flaska-mork">
+              {service.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+</BaseLayout>

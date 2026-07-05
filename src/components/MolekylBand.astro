@@ -1,0 +1,69 @@
+---
+/**
+ * Signaturelementet "Molekylbandet": en kedja av sammanlänkade hexagoner
+ * (bensenringar) som sektionsavdelare. Ritad som egen SVG i profilfärgerna.
+ *
+ * `tone` styr färgsättningen mot ljus eller mörk bakgrund.
+ */
+interface Props {
+  tone?: 'ljus' | 'mork';
+  class?: string;
+}
+
+const { tone = 'ljus', class: className } = Astro.props;
+
+// Hexagon-positioner längs bandet (viewBox 1440×64, centrum y=32)
+const step = 131;
+const centers = Array.from({ length: 11 }, (_, i) => 65 + i * step);
+const r = 15; // hexagonens "radie"
+const w = 13; // halva bredden (pointy-top)
+
+function hexPoints(cx: number, cy: number): string {
+  return [
+    [cx, cy - r],
+    [cx + w, cy - r / 2],
+    [cx + w, cy + r / 2],
+    [cx, cy + r],
+    [cx - w, cy + r / 2],
+    [cx - w, cy - r / 2],
+  ]
+    .map(([x, y]) => `${x},${y}`)
+    .join(' ');
+}
+
+const stroke = tone === 'ljus' ? 'var(--color-blad)' : 'rgb(255 255 255 / 0.25)';
+const accent = 'var(--color-barnsten)';
+---
+
+<div class:list={['overflow-hidden', className]} aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 64"
+    class="mx-auto block h-10 w-full min-w-[64rem] sm:h-12"
+    fill="none"
+  >
+    {centers.map((cx, i) => (
+      <>
+        <polygon
+          points={hexPoints(cx, 32)}
+          stroke={i % 5 === 2 ? accent : stroke}
+          stroke-width="2"
+          stroke-linejoin="round"
+          fill="none"
+        />
+        {i % 5 === 2 && <circle cx={cx} cy={32} r="3.5" fill={accent} />}
+        {i < centers.length - 1 && (
+          <line
+            x1={cx + w}
+            y1={32}
+            x2={cx + step - w}
+            y2={32}
+            stroke={stroke}
+            stroke-width="2"
+            stroke-dasharray="1 7"
+            stroke-linecap="round"
+          />
+        )}
+      </>
+    ))}
+  </svg>
+</div>

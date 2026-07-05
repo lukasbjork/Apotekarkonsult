@@ -1,0 +1,85 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Vilka ämnen kan ni utbilda i?',
+    a: 'Bland de vanligaste: säker läkemedelshantering, läkemedel och äldre, delegering av läkemedelsuppgifter, narkotikahantering och avvikelsehantering. Innehållet skräddarsys alltid efter er verksamhet och era rutiner.',
+  },
+  {
+    q: 'Kan utbildningen hållas digitalt?',
+    a: 'Ja. Vi håller utbildningar både på plats hos er och digitalt via videomöte. Digitala pass fungerar utmärkt för kortare genomgångar och för verksamheter med personal på flera orter.',
+  },
+  {
+    q: 'Hur lång är en utbildning?',
+    a: 'Allt från ett fokuserat pass på en timme, till exempel på ett arbetsplatsmöte, till halv- och heldagar med praktiska övningar. Vi hjälper er att välja format utifrån mål och budget.',
+  },
+  {
+    q: 'Får deltagarna intyg?',
+    a: 'Ja, alla deltagare får kursintyg. Det är ett bra stöd för verksamhetens dokumentation av kompetens, till exempel inför delegeringsbeslut eller tillsyn.',
+  },
+];
+---
+
+<ServicePage
+  title="Utbildning i läkemedelshantering för vårdpersonal"
+  description="Föreläsningar och skräddarsydda utbildningar i läkemedelshantering för vård- och apotekspersonal. På plats eller digitalt – alltid av legitimerad apotekare."
+  h1="Utbildning och föreläsningar i läkemedelshantering"
+  crumbName="Utbildning"
+  lead="Kunskap är den billigaste patientsäkerhetsåtgärden som finns. Vi utbildar vård- och apotekspersonal i läkemedelshantering — konkret, verksamhetsnära och med exempel ur verkligheten."
+  benefits={[
+    'Innehåll skräddarsytt efter era rutiner',
+    'Legitimerad apotekare som föreläsare',
+    'På plats hos er eller digitalt',
+    'Kursintyg till alla deltagare',
+    'Praktiska exempel — inte bara paragrafer',
+  ]}
+  faqs={faqs}
+  faqHeading="Vanliga frågor om utbildningarna"
+  relatedSlugs={['lakemedelsgenomgangar', 'bemanning-apotekare']}
+>
+  <p>
+    De flesta avvikelser i läkemedelshanteringen beror inte på slarv utan på osäkerhet:
+    otydliga rutiner, ovana situationer och kunskap som hunnit blekna sedan
+    grundutbildningen. En bra utbildning i läkemedelshantering gör personalen tryggare,
+    minskar avvikelserna och lyfter kvaliteten i hela kedjan — från ordination till
+    given dos.
+  </p>
+
+  <h2>Utbildningar som utgår från er vardag</h2>
+  <p>
+    Vi håller inga färdigpaketerade standardföreläsningar. Inför varje uppdrag stämmer vi
+    av med er: Vilka yrkesgrupper deltar? Vilka avvikelser ser ni oftast? Vilka lokala
+    rutiner gäller? Sedan bygger vi utbildningen kring era förutsättningar, med exempel
+    som personalen känner igen sig i. Det märks på engagemanget — och på resultatet.
+  </p>
+  <p>
+    Vanliga teman är säker läkemedelshantering för omsorgspersonal, läkemedel och äldre,
+    delegering, narkotikahantering och hur man skriver och lär av avvikelser. För
+    apotekspersonal erbjuder vi bland annat författningsgenomgångar och egenvårdsteman.
+  </p>
+
+  <h2>Format som passar verksamheten</h2>
+  <p>
+    Välj mellan korta pass på arbetsplatsträffen, halvdagar med praktiska övningar eller
+    återkommande utbildningsserier som håller kunskapen levande över tid. Vi kommer gärna
+    till er — men håller lika gärna digitala utbildningar när personalen är utspridd.
+    Alla deltagare får kursintyg, och ni får ett underlag som visar att verksamheten
+    arbetar aktivt med kompetens i läkemedelshantering.
+  </p>
+
+  <h2>Störst effekt i kombination</h2>
+  <p>
+    Utbildning ger som mest när den hänger ihop med verksamhetens övriga kvalitetsarbete.
+    Många kombinerar den därför med en
+    <a href="/tjanster/lakemedelsgenomgangar/">kvalitetsgranskning av läkemedelshanteringen</a>
+    — granskningen visar var det brister, utbildningen rättar till det. Är ni ett apotek
+    kan utbildningsinsatser även vävas in i ett löpande
+    <a href="/tjanster/lakemedelsansvarig-apotekare/">LMA-uppdrag</a>.
+  </p>
+  <p>
+    Berätta vad ni vill stärka så föreslår vi innehåll, format och pris —
+    <a href="/kontakt/">boka en kostnadsfri konsultation</a> så tar vi det därifrån.
+  </p>
+</ServicePage>

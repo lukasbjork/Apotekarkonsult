@@ -1,0 +1,88 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Hur snabbt kan ni bemanna vårt apotek?',
+    a: 'Ofta inom en till två veckor, och vid akuta behov ibland med bara några dagars varsel. Kontakta oss så får ni besked om aktuell tillgänglighet samma dag.',
+  },
+  {
+    q: 'Kan ni ta enstaka dagar, helger eller semesterperioder?',
+    a: 'Ja. Vi tar allt från enstaka pass till sammanhängande perioder på flera månader. Många uppdragsgivare bokar återkommande dagar, till exempel varje fredag eller hela semesterperioden.',
+  },
+  {
+    q: 'Vilka expeditionssystem behärskar ni?',
+    a: 'Vi har erfarenhet av de vanliga receptexpeditionssystemen på svenska öppenvårdsapotek och sätter oss snabbt in i nya miljöer. Berätta vilket system ni använder så bekräftar vi erfarenheten direkt.',
+  },
+  {
+    q: 'Vad kostar det att hyra en apotekare?',
+    a: 'Priset sätts per timme eller per dag beroende på uppdragets längd och framförhållning. Ni får alltid en tydlig offert innan uppdraget börjar — utan dolda kostnader.',
+  },
+];
+---
+
+<ServicePage
+  title="Hyra apotekare – bemanning av apotekare & farmaceuter"
+  description="Hyr en legitimerad apotekare eller farmaceut vid vakanser, semestrar och arbetstoppar. Flexibel farmaceutbemanning med kort startsträcka – utan rekryteringsrisk."
+  h1="Bemanning och uthyrning av apotekare och farmaceuter"
+  crumbName="Bemanning & uthyrning"
+  lead="När schemat inte går ihop behöver ni en lösning som fungerar från dag ett. Hyr en legitimerad apotekare med vana vid öppenvårdsapotekens vardag — receptexpedition, egenvårdsrådgivning och allt däremellan."
+  benefits={[
+    'Start ofta inom en till två veckor',
+    'Legitimerad apotekare med ansvarsförsäkring',
+    'Ingen rekryteringskostnad eller anställningsrisk',
+    'Flexibla upplägg — enstaka pass eller hela perioder',
+    'Snabb inskolning i era system och rutiner',
+  ]}
+  faqs={faqs}
+  faqHeading="Vanliga frågor om bemanning"
+  relatedSlugs={['lakemedelsansvarig-apotekare', 'utbildning-lakemedelshantering']}
+>
+  <p>
+    Ett apotek står och faller med sin farmaceutiska bemanning. Utan farmaceut på plats
+    stannar receptexpeditionen, kunderna vänder i dörren och intäkterna uteblir — samtidigt
+    som kraven på rådgivning och säker expedition är precis lika höga som vanligt.
+    Farmaceutbemanning på konsultbasis är ett enkelt sätt att hålla verksamheten igång när
+    den ordinarie personalen inte räcker till.
+  </p>
+
+  <h2>När passar det att hyra apotekare?</h2>
+  <p>
+    De flesta uppdragsgivare hör av sig i tre situationer: en vakans som drar ut på tiden,
+    planerad frånvaro som semester eller föräldraledighet, och arbetstoppar där kunderna
+    blir fler men timmarna i schemat inte. I alla tre fallen får ni samma sak — en
+    legitimerad apotekare som kliver in, tar sin del av arbetet och lämnar över ordentligt
+    när perioden är slut.
+  </p>
+  <p>
+    Vi arbetar i hela expeditionsflödet: receptexpedition med författningskoll,
+    egenvårdsrådgivning, hantering av restnoterade läkemedel och stöd till övrig personal
+    i farmaceutiska frågor. Behöver ni samtidigt någon som tar det formella
+    läkemedelsansvaret finns tjänsten
+    <a href="/tjanster/lakemedelsansvarig-apotekare/">läkemedelsansvarig apotekare (LMA)</a>
+    — de två uppdragen kombineras ofta.
+  </p>
+
+  <h2>Trygghet i stället för rekryteringsrisk</h2>
+  <p>
+    Att rekrytera en farmaceut tar ofta månader, och en felrekrytering kostar betydligt
+    mer än så. Med bemanning på konsultbasis betalar ni bara för den tid ni faktiskt
+    behöver, utan uppsägningstider och utan arbetsgivaransvar. Ni kan börja smått — några
+    pass i veckan — och skala upp om behovet växer.
+  </p>
+  <p>
+    Kvaliteten står vi för. Uppdragen utförs alltid av en legitimerad apotekare med
+    ansvarsförsäkring, dokumenterad erfarenhet från apotek och vård samt vana att snabbt
+    komma in i nya team och system. Målet är att er personal ska märka skillnaden redan
+    första dagen — mindre stress, kortare köer och en kollega som kan yrket.
+  </p>
+
+  <h2>Så kommer ni igång</h2>
+  <p>
+    Beskriv ert behov via <a href="/kontakt/">kontaktsidan</a> eller ring oss direkt.
+    Vi återkommer inom en arbetsdag med tillgänglighet och ett förslag på upplägg, och
+    kan ofta vara på plats inom en till två veckor. Vill ni hellre börja med en
+    genomlysning av behovet fungerar den kostnadsfria konsultationen som ett första steg.
+  </p>
+</ServicePage>

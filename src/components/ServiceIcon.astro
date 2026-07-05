@@ -1,0 +1,59 @@
+---
+/**
+ * Tjänsteikoner ritade för hand i profilens formspråk:
+ * apoteksattiraljer i flaskgrönt på salva-bakgrund.
+ */
+interface Props {
+  icon: 'bemanning' | 'lma' | 'genomgang' | 'utbildning';
+  class?: string;
+}
+
+const { icon, class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex h-12 w-12 items-center justify-center rounded-xl bg-salva text-flaska',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {icon === 'bemanning' && (
+      <>
+        <circle cx="9" cy="7.5" r="3.5" />
+        <path d="M2.5 20.5v-.75a6.5 6.5 0 0 1 13 0v.75" />
+        <path d="M16.5 4.3a3.5 3.5 0 0 1 0 6.4" />
+        <path d="M18.6 14.6a6.5 6.5 0 0 1 2.9 5.15v.75" />
+      </>
+    )}
+    {icon === 'lma' && (
+      <>
+        <path d="M12 2.8 19.5 6v5.2c0 4.6-3.1 7.9-7.5 10-4.4-2.1-7.5-5.4-7.5-10V6L12 2.8Z" />
+        <path d="M12 8.5v6M9 11.5h6" />
+      </>
+    )}
+    {icon === 'genomgang' && (
+      <>
+        <circle cx="10" cy="10" r="6.2" />
+        <path d="M14.6 14.6 21 21" />
+        <path d="M7.2 10h5.6" />
+      </>
+    )}
+    {icon === 'utbildning' && (
+      <>
+        <path d="M12 6.2c-2-1.5-4.6-2-8-2v13.6c3.4 0 6 .5 8 2 2-1.5 4.6-2 8-2V4.2c-3.4 0-6 .5-8 2Z" />
+        <path d="M12 6.2v13.6" />
+      </>
+    )}
+  </svg>
+</span>

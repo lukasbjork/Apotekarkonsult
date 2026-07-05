@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+/* Självhostade typsnitt (fontsource, font-display: swap, unicode-range per subset) */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/schibsted-grotesk';
+
+/*
+  Design-tokens — koncept "Farmakopé"
+  Benvit bas, djup flaskgrön (apoteksflaskans glas), bärnsten som varm accent
+  och Molekylbandet (sammanlänkade hexagoner) som signaturelement.
+*/
+@theme {
+  /* Färger */
+  --color-benvit: #faf7f1;
+  --color-flaska: #1b4d3e;
+  --color-flaska-mork: #0f3428;
+  --color-salva: #eaf1ea;
+  --color-blad: #b9cfc0;
+  --color-barnsten: #b07d2e;
+  --color-barnsten-mork: #7a5417;
+  --color-ink: #243740;
+  --color-skiffer: #4d616b;
+
+  /* Typografi */
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Innehållsbredd: max ~1150 px */
+  --container-content: 71.875rem;
+
+  /* Skuggor — mjuka, flaskgrön-tonade */
+  --shadow-mjuk: 0 1px 2px rgb(27 77 62 / 0.05), 0 8px 24px -8px rgb(27 77 62 / 0.12);
+  --shadow-lyft: 0 2px 4px rgb(27 77 62 / 0.06), 0 18px 44px -14px rgb(27 77 62 / 0.2);
+
+  /* Sektionsrytm */
+  --spacing-section: clamp(4.5rem, 9vw, 7rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-benvit);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 64;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-blad);
+    color: var(--color-flaska-mork);
+  }
+
+  /* Synliga fokusmarkeringar (WCAG 2.1 AA) */
+  :focus-visible {
+    outline: 3px solid var(--color-flaska);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Nativ FAQ-accordion: göm default-markören */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Skip-länk: dold tills den fokuseras */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    border-radius: 0.5rem;
+    background-color: var(--color-flaska);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus-visible {
+    top: 1rem;
+  }
+
+  /* Hexagon-listmarkör — del av signaturelementet Molekylbandet */
+  .hexlista li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .hexlista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 0.7rem;
+    height: 0.8rem;
+    background-color: var(--color-barnsten);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+}
+
+/*
+  Scrollanimationer (fade/slide).
+  Aktiveras bara när JS finns (html.js) och användaren inte bett om reducerad rörelse
+  — utan JS eller med prefers-reduced-motion är allt innehåll direkt synligt.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.7s ease,
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

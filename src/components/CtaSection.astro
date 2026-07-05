@@ -1,0 +1,36 @@
+---
+import { SITE } from '../lib/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Redo att stärka er läkemedelshantering?',
+  text = 'Berätta om ert behov — ni får ett konkret förslag på upplägg och en offert utan förpliktelser.',
+} = Astro.props;
+---
+
+<section aria-labelledby="cta-rubrik" class="bg-flaska text-white">
+  <div class="mx-auto max-w-content px-5 py-16 sm:px-8 lg:py-20">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <h2 id="cta-rubrik" class="text-3xl font-semibold sm:text-4xl">{heading}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-white/80">{text}</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="/kontakt/"
+          class="rounded-full bg-white px-7 py-3.5 font-semibold text-flaska-mork shadow-lyft transition-colors hover:bg-salva"
+        >
+          Boka kostnadsfri konsultation
+        </a>
+        <a
+          href={`tel:${SITE.phoneHref}`}
+          class="rounded-full border-2 border-white/40 px-7 py-3 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+        >
+          Ring {SITE.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

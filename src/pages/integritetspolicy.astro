@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, type Crumb } from '../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', url: '/' },
+  { name: 'Integritetspolicy', url: '/integritetspolicy/' },
+];
+---
+
+<BaseLayout
+  title="Integritetspolicy | Apotekar Konsult"
+  description="Så behandlar Apotekar Konsult dina personuppgifter: vilka uppgifter vi samlar in via kontaktformulär och e-post, varför, hur länge – och vilka rättigheter du har."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageIntro
+    title="Integritetspolicy"
+    lead="Vi samlar bara in de uppgifter som behövs för att besvara din förfrågan och genomföra våra uppdrag — inga cookies, ingen spårning, ingen försäljning av data."
+    crumbs={crumbs}
+  />
+
+  <article class="mx-auto max-w-content px-5 py-14 sm:px-8 lg:py-16">
+    <div class="max-w-3xl space-y-5 leading-relaxed text-ink [&_h2]:pt-5 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-flaska-mork [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ul]:text-skiffer [&_a]:font-medium [&_a]:text-flaska [&_a]:underline [&_a]:decoration-blad [&_a]:decoration-2 [&_a]:underline-offset-4">
+      <p class="rounded-xl bg-salva px-5 py-4 text-sm text-skiffer">
+        Senast uppdaterad: 2026-07-05. Detta är ett utkast anpassat för ett litet
+        konsultföretag utan cookies eller spårning — låt en jurist granska policyn innan
+        lansering. [ÄNDRA: datum vid ändringar]
+      </p>
+
+      <h2>Personuppgiftsansvarig</h2>
+      <p>
+        {SITE.name}, org.nr {SITE.orgNr} [ÄNDRA: org.nr], med säte i {SITE.city}
+        [ÄNDRA: ort], är personuppgiftsansvarig för behandlingen av dina personuppgifter
+        på denna webbplats. Du når oss på
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> eller
+        <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>.
+      </p>
+
+      <h2>Vilka uppgifter vi behandlar</h2>
+      <p>Vi behandlar endast de uppgifter du själv lämnar till oss:</p>
+      <ul>
+        <li>Kontaktformuläret: namn, e-postadress, telefonnummer, typ av verksamhet och ditt meddelande.</li>
+        <li>E-post och telefon: de uppgifter du lämnar när du kontaktar oss direkt.</li>
+        <li>Uppdrag: kontakt- och faktureringsuppgifter som behövs för avtal och bokföring.</li>
+      </ul>
+      <p>
+        Webbplatsen använder inga cookies, ingen annonsering och inga spårningsskript.
+        Därför visas heller ingen cookiebanner.
+      </p>
+
+      <h2>Varför och med vilket rättsligt stöd</h2>
+      <ul>
+        <li>Besvara förfrågningar och lämna offerter — berättigat intresse (art. 6.1 f GDPR) respektive åtgärder inför avtal (art. 6.1 b).</li>
+        <li>Genomföra och administrera uppdrag — avtal (art. 6.1 b).</li>
+        <li>Bokföring och fakturering — rättslig förpliktelse (art. 6.1 c, bokföringslagen).</li>
+      </ul>
+
+      <h2>Hur länge vi sparar uppgifterna</h2>
+      <ul>
+        <li>Förfrågningar som inte leder till uppdrag raderas senast tolv månader efter avslutad kontakt.</li>
+        <li>Uppgifter kopplade till avtal och uppdrag sparas så länge uppdraget pågår och därefter enligt gällande preskriptionsregler.</li>
+        <li>Bokföringsunderlag sparas i sju år enligt bokföringslagen.</li>
+      </ul>
+
+      <h2>Vilka som kan ta del av uppgifterna</h2>
+      <p>
+        Vi säljer aldrig dina uppgifter. De delas endast med leverantörer som behövs för
+        att driva verksamheten — till exempel leverantören av formulärtjänsten
+        [ÄNDRA: t.ex. Formspree], webbhotell/hosting och bokföringstjänst — och då enligt
+        personuppgiftsbiträdesavtal. Om en leverantör behandlar uppgifter utanför EU/EES
+        sker det med giltig överföringsmekanism, till exempel EU-kommissionens
+        standardavtalsklausuler.
+      </p>
+
+      <h2>Dina rättigheter</h2>
+      <ul>
+        <li>Begära tillgång till de uppgifter vi har om dig (registerutdrag).</li>
+        <li>Få felaktiga uppgifter rättade och, i vissa fall, uppgifter raderade.</li>
+        <li>Begära begränsning av behandlingen eller invända mot den.</li>
+        <li>Få ut dina uppgifter i ett maskinläsbart format (dataportabilitet).</li>
+      </ul>
+      <p>
+        Kontakta oss på <a href={`mailto:${SITE.email}`}>{SITE.email}</a> för att utöva
+        dina rättigheter. Du har också rätt att lämna klagomål till
+        Integritetsskyddsmyndigheten (IMY), <a href="https://www.imy.se" rel="noopener">imy.se</a>.
+      </p>
+
+      <h2>Ändringar av policyn</h2>
+      <p>
+        Om vi ändrar policyn publiceras den nya versionen på denna sida med nytt
+        uppdateringsdatum. Vid väsentliga ändringar informerar vi pågående uppdragsgivare
+        direkt.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

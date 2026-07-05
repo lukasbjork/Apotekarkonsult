@@ -1,0 +1,74 @@
+---
+import { NAV, SERVICES, SITE, serviceUrl } from '../lib/site';
+import Logo from './Logo.astro';
+import MolekylBand from './MolekylBand.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-flaska-mork text-white">
+  <MolekylBand tone="mork" class="pt-8" />
+  <div class="mx-auto max-w-content px-5 pt-10 pb-8 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE.name} – till startsidan`}>
+          <Logo />
+          <span class="font-display text-xl font-semibold">Apotekar Konsult</span>
+        </a>
+        <p class="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-white/75">
+          Legitimerad apotekare på konsultbasis — bemanning, läkemedelsansvar,
+          läkemedelsgenomgångar och utbildning för apotek, kommuner och vårdgivare.
+        </p>
+        <ul class="mt-5 space-y-2 text-[0.95rem]">
+          <li>
+            <a href={`tel:${SITE.phoneHref}`} class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              {SITE.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              {SITE.email}
+            </a>
+          </li>
+          <li class="text-white/75">{SITE.city}</li>
+        </ul>
+      </div>
+
+      <nav aria-label="Tjänster i sidfoten">
+        <h2 class="font-display text-lg font-semibold">Tjänster</h2>
+        <ul class="mt-4 space-y-2.5 text-[0.95rem]">
+          {SERVICES.map((service) => (
+            <li>
+              <a href={serviceUrl(service.slug)} class="text-white/75 transition-colors hover:text-white">
+                {service.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Sidor i sidfoten">
+        <h2 class="font-display text-lg font-semibold">Sidor</h2>
+        <ul class="mt-4 space-y-2.5 text-[0.95rem]">
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/75 transition-colors hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/integritetspolicy/" class="text-white/75 transition-colors hover:text-white">
+              Integritetspolicy
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. Alla rättigheter förbehållna.</p>
+      <p>Org.nr {SITE.orgNr}</p>
+    </div>
+  </div>
+</footer>

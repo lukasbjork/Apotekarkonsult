@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIllustration from '../components/HeroIllustration.astro';
+import MolekylBand from '../components/MolekylBand.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Steps from '../components/Steps.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { SERVICES, SITE } from '../lib/site';
+import { professionalServiceSchema, faqSchema, type FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Vad gör en apotekarkonsult?',
+    a: 'En apotekarkonsult är en legitimerad apotekare som ni anlitar för ett avgränsat uppdrag i stället för att anställa. Det kan handla om bemanning på apotek, rollen som läkemedelsansvarig (LMA), läkemedelsgenomgångar, kvalitetsgranskning av läkemedelshanteringen eller utbildning av personal. Ni får specialistkompetens exakt när den behövs.',
+  },
+  {
+    q: 'Vilka anlitar er?',
+    a: 'Framför allt öppenvårdsapotek, kommuner och privata vårdgivare. På apotek handlar det ofta om bemanning och läkemedelsansvar. I kommuner arbetar vi nära medicinskt ansvarig sjuksköterska (MAS) med kvalitetsgranskning av läkemedelshantering och utbildning av vård- och omsorgspersonal.',
+  },
+  {
+    q: 'Kan ni ta rollen som läkemedelsansvarig (LMA)?',
+    a: 'Ja. Som legitimerad apotekare kan vi ta uppdraget som läkemedelsansvarig enligt lagen om handel med läkemedel. Vi ansvarar för egenkontrollen, hanterar avvikelser och indragningar och sköter kontakten med Läkemedelsverket — allt på den omfattning som ert apotek behöver.',
+  },
+  {
+    q: 'Hur snabbt kan ett uppdrag starta?',
+    a: 'Ofta inom en till två veckor, ibland snabbare vid akuta behov som en vakant LMA-roll. Kontakta oss så får ni besked om aktuell tillgänglighet samma dag.',
+  },
+  {
+    q: 'Vad kostar det?',
+    a: 'Priset beror på uppdragets omfattning och längd. Ni får alltid en tydlig offert i förväg — per timme för löpande uppdrag eller fast pris för avgränsade insatser som en kvalitetsgranskning eller utbildning. Den första konsultationen är alltid kostnadsfri.',
+  },
+  {
+    q: 'Arbetar ni i hela Sverige?',
+    a: `Ja. Basen finns i ${SITE.city}, men vi tar uppdrag i hela landet. Mycket går dessutom utmärkt att göra på distans — till exempel delar av LMA-uppdrag, granskning av rutiner och digitala utbildningar.`,
+  },
+];
+---
+
+<BaseLayout
+  title="Apotekarkonsult – bemanning, LMA & läkemedelsgenomgångar"
+  description="Legitimerad apotekare på konsultbasis – hyra apotekare, läkemedelsansvarig (LMA), läkemedelsgenomgångar och utbildning i läkemedelshantering."
+  schema={[professionalServiceSchema(), faqSchema(faqs)]}
+>
+  {/* Hero */}
+  <section class="relative overflow-hidden" aria-labelledby="hero-rubrik">
+    <div class="mx-auto grid max-w-content items-center gap-10 px-5 pt-14 pb-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-20 lg:pb-24">
+      <div>
+        <p class="text-sm font-semibold tracking-wide text-barnsten-mork uppercase">
+          Bemanning · Läkemedelsansvar · Genomgångar · Utbildning
+        </p>
+        <h1 id="hero-rubrik" class="mt-4 text-4xl font-semibold text-flaska-mork sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+          Legitimerad apotekare som stärker er läkemedelshantering
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-skiffer">
+          Apotekar Konsult hjälper apotek, kommuner och vårdgivare med att hyra apotekare,
+          ta läkemedelsansvaret, genomföra läkemedelsgenomgångar och utbilda personal —
+          med noggrannhet och patientsäkerheten i fokus.
+        </p>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href="/kontakt/"
+            class="rounded-full bg-flaska px-7 py-3.5 text-center font-semibold text-white shadow-lyft transition-colors hover:bg-flaska-mork"
+          >
+            Boka kostnadsfri konsultation
+          </a>
+          <a
+            href={`tel:${SITE.phoneHref}`}
+            class="rounded-full border-2 border-blad px-7 py-3 text-center font-semibold text-flaska transition-colors hover:border-flaska hover:bg-salva"
+          >
+            Ring {SITE.phone}
+          </a>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-lg" aria-hidden="false">
+        <HeroIllustration />
+      </div>
+    </div>
+  </section>
+
+  {/* Tjänster */}
+  <section class="bg-salva" aria-labelledby="tjanster-rubrik">
+    <MolekylBand class="pt-6" />
+    <div class="mx-auto max-w-content px-5 pt-8 pb-16 sm:px-8 lg:pb-20">
+      <div class="max-w-2xl" data-reveal>
+        <h2 id="tjanster-rubrik" class="text-3xl font-semibold text-flaska-mork sm:text-4xl">
+          Tjänster för apotek, kommuner och vårdgivare
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-skiffer">
+          Fyra tydliga tjänster — alltid utförda av en legitimerad apotekare, alltid med
+          konkret nytta för er verksamhet.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((service, index) => (
+          <ServiceCard service={service} delay={index * 100} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Så går det till */}
+  <section aria-labelledby="process-rubrik">
+    <div class="mx-auto max-w-content px-5 py-16 sm:px-8 lg:py-20">
+      <div class="max-w-2xl" data-reveal>
+        <h2 id="process-rubrik" class="text-3xl font-semibold text-flaska-mork sm:text-4xl">
+          Så går det till
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-skiffer">
+          Från första kontakt till pågående uppdrag — tre enkla steg utan omvägar.
+        </p>
+      </div>
+      <div class="mt-10">
+        <Steps />
+      </div>
+      <div class="mt-14">
+        <TrustBadges />
+      </div>
+    </div>
+  </section>
+
+  {/* Omdömen */}
+  <section class="bg-salva" aria-labelledby="omdomen-rubrik">
+    <MolekylBand class="pt-6" />
+    <div class="mx-auto max-w-content px-5 pt-8 pb-16 sm:px-8 lg:pb-20">
+      <h2 id="omdomen-rubrik" class="text-3xl font-semibold text-flaska-mork sm:text-4xl" data-reveal>
+        Vad uppdragsgivare säger
+      </h2>
+      <div class="mt-10">
+        <Testimonials />
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section aria-labelledby="faq-rubrik">
+    <div class="mx-auto max-w-content px-5 py-16 sm:px-8 lg:py-20">
+      <div class="mx-auto max-w-3xl">
+        <h2 id="faq-rubrik" class="text-3xl font-semibold text-flaska-mork sm:text-4xl" data-reveal>
+          Vanliga frågor
+        </h2>
+        <div class="mt-8">
+          <Faq faqs={faqs} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

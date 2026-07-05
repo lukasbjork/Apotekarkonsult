@@ -1,0 +1,56 @@
+---
+/**
+ * SEO-head: unik title/description, canonical, Open Graph, Twitter Cards
+ * och JSON-LD. Används av BaseLayout på varje sida.
+ */
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og/og-default.png',
+  ogType = 'website',
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta
+  property="og:image:alt"
+  content={`${SITE.name} – legitimerad apotekare på konsultbasis`}
+/>
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{schema.map((item) => (
+  <script type="application/ld+json" set:html={JSON.stringify(item)} is:inline />
+))}

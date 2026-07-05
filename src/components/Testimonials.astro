@@ -1,0 +1,53 @@
+---
+/**
+ * Omdömen — platshållarcitat. [ÄNDRA: riktiga referenser]
+ */
+const testimonials = [
+  {
+    quote:
+      'Vi stod utan läkemedelsansvarig med kort varsel. Inom en vecka var allt på plats — egenkontrollen är i bättre skick än någonsin.',
+    name: 'Anna Andersson [ÄNDRA: riktig referens]',
+    role: 'Apotekschef, Stockholm',
+  },
+  {
+    quote:
+      'Kvalitetsgranskningen gav oss en tydlig åtgärdslista i stället för en pärm med anmärkningar. Vår läkemedelshantering lyfte direkt.',
+    name: 'Bengt Bengtsson [ÄNDRA: riktig referens]',
+    role: 'Medicinskt ansvarig sjuksköterska (MAS), kommun',
+  },
+  {
+    quote:
+      'Utbildningen var konkret och nära vår vardag. Personalen pratar fortfarande om den — och avvikelserna har blivit färre.',
+    name: 'Cecilia Carlsson [ÄNDRA: riktig referens]',
+    role: 'Verksamhetschef, vårdboende',
+  },
+];
+---
+
+<div class="grid gap-6 md:grid-cols-3">
+  {testimonials.map((testimonial, index) => (
+    <figure
+      class="flex flex-col rounded-2xl border border-blad/50 bg-white p-7 shadow-mjuk"
+      data-reveal
+      style={`--reveal-delay: ${index * 120}ms`}
+    >
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="var(--color-barnsten)"
+        aria-hidden="true"
+        class="mb-4"
+      >
+        <path d="M10.5 5.5c-3.5 1.5-5.5 4.5-5.5 8.5v4.5h6v-6H7.8c.3-2.2 1.5-3.9 3.6-5l-.9-2zm9 0c-3.5 1.5-5.5 4.5-5.5 8.5v4.5h6v-6h-3.2c.3-2.2 1.5-3.9 3.6-5l-.9-2z" />
+      </svg>
+      <blockquote class="grow text-[0.95rem] leading-relaxed text-ink">
+        {testimonial.quote}
+      </blockquote>
+      <figcaption class="mt-5 border-t border-blad/40 pt-4 text-sm">
+        <span class="block font-semibold text-flaska-mork">{testimonial.name}</span>
+        <span class="text-skiffer">{testimonial.role}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>

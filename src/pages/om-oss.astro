@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CtaSection from '../components/CtaSection.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, type Crumb } from '../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', url: '/' },
+  { name: 'Om oss', url: '/om-oss/' },
+];
+---
+
+<BaseLayout
+  title="Om oss – legitimerad apotekare på konsultbasis"
+  description="Lär känna Apotekar Konsult: legitimerad apotekare med erfarenhet från apotek och vård. Läs om bakgrunden, arbetssättet och värderingarna bakom företaget."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageIntro
+    title="Om oss"
+    lead="Apotekar Konsult drivs av en legitimerad apotekare med ett enkelt mål: att göra läkemedelshanteringen tryggare — ett uppdrag i taget."
+    crumbs={crumbs}
+  />
+
+  <article class="mx-auto max-w-content px-5 py-14 sm:px-8 lg:py-16">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div class="max-w-3xl space-y-5 leading-relaxed text-ink">
+        <h2 class="font-display text-2xl font-semibold text-flaska-mork">Berättelsen bakom företaget</h2>
+        <p>
+          Apotekar Konsult grundades av {SITE.founder} [ÄNDRA: grundarens namn och kort
+          bakgrund], legitimerad apotekare med {SITE.yearsExperience} års erfarenhet från
+          apotek och vård [ÄNDRA: X års erfarenhet och rätt beskrivning av bakgrunden —
+          t.ex. öppenvårdsapotek, sjukhusfarmaci, kommunal vård eller läkemedelsindustri].
+        </p>
+        <p>
+          Idén föddes ur en återkommande observation: kompetensen som apotek och
+          vårdverksamheter behöver finns — men sällan där och när den behövs. Ett apotek
+          kan stå utan läkemedelsansvarig över en natt. En kommun kan behöva en oberoende
+          granskning av läkemedelshanteringen, men har ingen farmaceut i organisationen.
+          Konsultformen löser exakt det: rätt kompetens, i rätt omfattning, precis när den
+          behövs.
+        </p>
+
+        <h2 class="font-display text-2xl font-semibold text-flaska-mork">Så arbetar vi</h2>
+        <p>
+          Varje uppdrag börjar med att lyssna. Innan vi föreslår något vill vi förstå hur
+          er verksamhet fungerar i praktiken — inte bara hur den ser ut i rutinpärmen.
+          Därefter får ni ett tydligt förslag med omfattning, tidplan och pris, och under
+          uppdraget återrapporterar vi löpande så att ni alltid vet var vi står.
+        </p>
+        <ul class="hexlista space-y-3 !list-none !pl-0">
+          <li>
+            <strong class="text-flaska-mork">Noggrannhet.</strong> Läkemedel förlåter inga
+            genvägar. Vi dokumenterar ordentligt, följer författningarna och lämnar aldrig
+            något halvfärdigt efter oss.
+          </li>
+          <li>
+            <strong class="text-flaska-mork">Patientsäkerhet först.</strong> Varje rutin,
+            granskning och utbildning värderas mot en enda måttstock: blir det tryggare
+            för patienten?
+          </li>
+          <li>
+            <strong class="text-flaska-mork">Konkret nytta.</strong> Ni ska kunna peka på
+            vad uppdraget gav — en fungerande egenkontroll, färre avvikelser, tryggare
+            personal. Inte en hyllvärmare.
+          </li>
+        </ul>
+
+        <h2 class="font-display text-2xl font-semibold text-flaska-mork">Legitimation och trygghet</h2>
+        <p>
+          Apotekare är ett legitimationsyrke, och legitimationen — utfärdad av
+          Socialstyrelsen — är grunden för allt vi gör. Till det kommer ansvarsförsäkring
+          och tystnadsplikt kring allt vi ser i era verksamheter. [ÄNDRA: komplettera
+          gärna med specialkompetens, vidareutbildningar eller medlemskap, t.ex. inom
+          Sveriges Farmaceuter.]
+        </p>
+        <p>
+          Vill du veta hur vi kan hjälpa just er verksamhet? Titta på våra
+          <a href="/tjanster/" class="font-medium text-flaska underline decoration-blad decoration-2 underline-offset-4">tjänster</a>
+          eller <a href="/kontakt/" class="font-medium text-flaska underline decoration-blad decoration-2 underline-offset-4">boka en kostnadsfri konsultation</a>.
+        </p>
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+        <div class="rounded-2xl bg-salva p-8 text-center">
+          <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-mjuk">
+            <Logo size={52} />
+          </div>
+          <p class="mt-5 font-display text-xl font-semibold text-flaska-mork">{SITE.founder}</p>
+          <p class="mt-1 text-sm text-skiffer">
+            Legitimerad apotekare & grundare<br />[ÄNDRA: namn och titelrad]
+          </p>
+          <dl class="mt-6 space-y-3 border-t border-blad/50 pt-5 text-left text-sm">
+            <div>
+              <dt class="font-semibold text-flaska-mork">Bas</dt>
+              <dd class="text-skiffer">{SITE.city} — uppdrag i hela Sverige</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-flaska-mork">Kontakt</dt>
+              <dd>
+                <a href={`tel:${SITE.phoneHref}`} class="text-flaska underline decoration-blad decoration-2 underline-offset-4">{SITE.phone}</a><br />
+                <a href={`mailto:${SITE.email}`} class="text-flaska underline decoration-blad decoration-2 underline-offset-4">{SITE.email}</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mt-16">
+      <TrustBadges />
+    </div>
+  </article>
+
+  <CtaSection />
+</BaseLayout>

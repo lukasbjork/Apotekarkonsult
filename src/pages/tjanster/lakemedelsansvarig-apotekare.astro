@@ -1,0 +1,88 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Måste vårt apotek ha en läkemedelsansvarig?',
+    a: 'Ja. Enligt lagen om handel med läkemedel ska varje öppenvårdsapotek ha en utsedd läkemedelsansvarig som ansvarar för att verksamheten uppfyller kraven på god kvalitet och säkerhet. Rollen anmäls till Läkemedelsverket.',
+  },
+  {
+    q: 'Kan en konsult verkligen vara LMA?',
+    a: 'Ja. Det finns inget krav på att den läkemedelsansvariga är anställd på apoteket. Det viktiga är kompetensen, att rollen anmäls till Läkemedelsverket och att den läkemedelsansvariga har verklig möjlighet att utöva sitt ansvar — något vi säkerställer genom regelbunden närvaro och tydliga rutiner.',
+  },
+  {
+    q: 'Hur många apotek kan samma LMA ansvara för?',
+    a: 'En läkemedelsansvarig kan som regel ansvara för upp till tre öppenvårdsapotek, förutsatt att avstånd och arbetsbörda gör det möjligt att ta ansvaret på riktigt. Vi hjälper er att bedöma vad som är rimligt för just era apotek.',
+  },
+  {
+    q: 'Vad ingår i ett löpande LMA-uppdrag?',
+    a: 'Ett typiskt upplägg omfattar ansvar för egenkontrollprogrammet, hantering av avvikelser, reklamationer och indragningar, anmälningar till Läkemedelsverket vid allvarliga brister samt regelbundna besök på apoteket. Omfattningen anpassas efter apotekets storlek och behov, med ett fast månadspris.',
+  },
+];
+---
+
+<ServicePage
+  title="Läkemedelsansvarig apotekare (LMA) på konsultbasis"
+  description="Behöver ert apotek en läkemedelsansvarig? LMA-konsult som tar ansvar för egenkontroll, avvikelser och kontakten med Läkemedelsverket – tryggt och utan anställning."
+  h1="Läkemedelsansvarig apotekare (LMA) på konsultbasis"
+  crumbName="Läkemedelsansvarig (LMA)"
+  lead="Varje öppenvårdsapotek måste ha en läkemedelsansvarig. Med en LMA-konsult uppfyller ni lagkravet snabbt — och får samtidigt en erfaren apotekare som håller egenkontrollen levande i vardagen."
+  benefits={[
+    'Uppfyll lagkravet utan att rekrytera',
+    'Strukturerad egenkontroll som håller vid tillsyn',
+    'Snabb hantering av avvikelser och indragningar',
+    'Fast månadspris — förutsägbar kostnad',
+    'Kontinuitet med backup vid frånvaro',
+  ]}
+  faqs={faqs}
+  faqHeading="Vanliga frågor om LMA-uppdrag"
+  relatedSlugs={['lakemedelsgenomgangar', 'bemanning-apotekare']}
+>
+  <p>
+    Rollen som läkemedelsansvarig är en av apotekets viktigaste — och en av de svåraste
+    att stå utan. Enligt lagen om handel med läkemedel ska varje öppenvårdsapotek ha en
+    läkemedelsansvarig som ser till att verksamheten lever upp till kraven på god kvalitet
+    och säkerhet. När rollen plötsligt blir vakant, eller när en ny apoteksaktör ska öppna,
+    är en läkemedelsansvarig apotekare på konsultbasis ofta den snabbaste och tryggaste
+    lösningen.
+  </p>
+
+  <h2>Vad gör en läkemedelsansvarig?</h2>
+  <p>
+    Den läkemedelsansvariga ansvarar för apotekets egenkontrollprogram och ska se till att
+    rutinerna inte bara finns i pärmen utan följs i praktiken. I ansvaret ligger bland
+    annat att hantera avvikelser och reklamationer, agera vid indragningar, anmäla
+    allvarliga brister och händelser till Läkemedelsverket samt hålla egenkontrollen
+    uppdaterad när verksamheten förändras. Det kräver både författningskunskap och
+    praktisk erfarenhet från apoteksgolvet.
+  </p>
+
+  <h2>Ett upplägg som håller i längden</h2>
+  <p>
+    Ett LMA-uppdrag hos oss börjar alltid med en genomgång av apotekets egenkontroll och
+    nuläge. Därefter sätter vi ett upplägg med regelbundna besök, tydliga kontaktvägar
+    och fasta rutiner för avvikelsehantering — så att både personal och tillståndshavare
+    vet exakt vem som gör vad. Mycket av det löpande arbetet kan skötas på distans, men
+    vi är alltid på plats så ofta som ansvaret kräver.
+  </p>
+  <p>
+    Behöver apoteket samtidigt förstärkning i expeditionen kombineras LMA-rollen enkelt
+    med <a href="/tjanster/bemanning-apotekare/">bemanning av apotekare och farmaceuter</a>.
+    Och vill ni ge hela kvalitetsarbetet en nystart är en
+    <a href="/tjanster/lakemedelsgenomgangar/">kvalitetsgranskning av läkemedelshanteringen</a>
+    en bra start på uppdraget.
+  </p>
+
+  <h2>För nya och befintliga apotek</h2>
+  <p>
+    Vi tar uppdrag både för etablerade apotek som tappat sin LMA och för aktörer som ska
+    öppna nytt och behöver få egenkontrollprogram, rutiner och anmälningar på plats inför
+    start. Ni får en erfaren apotekare som vet vad Läkemedelsverket tittar på — och som
+    ser till att ni är redo när tillsynen kommer.
+  </p>
+  <p>
+    <a href="/kontakt/">Boka en kostnadsfri konsultation</a> så går vi igenom ert läge,
+    vilken omfattning som är rimlig och vad ett fast månadsupplägg skulle kosta för er.
+  </p>
+</ServicePage>

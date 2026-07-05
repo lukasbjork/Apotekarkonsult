@@ -1,0 +1,39 @@
+---
+/**
+ * FAQ-accordion byggd på nativa <details>/<summary> — fungerar utan JS.
+ * Glöm inte att skicka samma frågor till faqSchema() i sidans SeoHead.
+ */
+import type { FaqItem } from '../lib/schema';
+
+interface Props {
+  faqs: FaqItem[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<div class="space-y-3.5">
+  {faqs.map((faq) => (
+    <details class="group rounded-xl border border-blad/50 bg-white shadow-mjuk">
+      <summary
+        class="flex items-center justify-between gap-4 rounded-xl px-6 py-4 font-semibold text-flaska-mork"
+      >
+        {faq.q}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="shrink-0 text-flaska transition-transform duration-300 group-open:rotate-45"
+        >
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </summary>
+      <p class="px-6 pb-5 leading-relaxed text-skiffer">{faq.a}</p>
+    </details>
+  ))}
+</div>

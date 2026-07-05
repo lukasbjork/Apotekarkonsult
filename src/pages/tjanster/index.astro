@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { SERVICES } from '../../lib/site';
+import { breadcrumbSchema, type Crumb } from '../../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', url: '/' },
+  { name: 'Tjänster', url: '/tjanster/' },
+];
+---
+
+<BaseLayout
+  title="Konsulttjänster för apotek och vård | Apotekar Konsult"
+  description="Apotekarkonsult med fyra tjänster: bemanning av apotekare och farmaceuter, läkemedelsansvarig (LMA), läkemedelsgenomgångar med kvalitetsgranskning och utbildning."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageIntro
+    title="Tjänster"
+    lead="Fyra tydliga konsulttjänster för apotek, kommuner och vårdgivare — alltid utförda av en legitimerad apotekare, alltid med patientsäkerheten i fokus."
+    crumbs={crumbs}
+  />
+
+  <section class="mx-auto max-w-content px-5 py-14 sm:px-8 lg:py-16" aria-label="Alla tjänster">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {SERVICES.map((service, index) => (
+        <ServiceCard service={service} delay={index * 100} />
+      ))}
+    </div>
+
+    <div class="mx-auto mt-14 max-w-3xl space-y-5 leading-relaxed text-ink">
+      <h2 class="font-display text-2xl font-semibold text-flaska-mork">
+        En apotekarkonsult — många användningsområden
+      </h2>
+      <p>
+        Behoven ser olika ut. Ett apotek kan stå utan farmaceut mitt i semesterperioden,
+        en kommun behöver en oberoende kvalitetsgranskning av läkemedelshanteringen inför
+        årets patientsäkerhetsberättelse, och en vårdgivare vill lyfta personalens kunskap
+        om säker läkemedelshantering. Gemensamt är att kompetensen behövs nu — inte efter
+        en lång rekrytering.
+      </p>
+      <p>
+        Därför är tjänsterna byggda som avgränsade uppdrag med tydlig start, tydligt
+        innehåll och tydligt slut. Ni vet alltid vad som ingår och vad det kostar. Och
+        behöver ni något som inte passar in i någon av rutorna ovan —
+        <a href="/kontakt/" class="font-medium text-flaska underline decoration-blad decoration-2 underline-offset-4">hör av er</a>,
+        så hittar vi rätt upplägg tillsammans.
+      </p>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

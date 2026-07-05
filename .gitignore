@@ -1,0 +1,17 @@
+# Byggresultat
+dist/
+.astro/
+
+# Beroenden
+node_modules/
+
+# Vercel
+.vercel/
+
+# Miljövariabler
+.env
+.env.*
+
+# OS/editor
+.DS_Store
+Thumbs.db

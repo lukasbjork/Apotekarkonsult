@@ -1,0 +1,35 @@
+---
+/**
+ * Förtroendesignaler — legitimation, erfarenhet och genomförda uppdrag.
+ * Siffrorna hämtas från site.ts ([ÄNDRA]-platshållare).
+ */
+import { SITE } from '../lib/site';
+
+const badges = [
+  {
+    value: 'Legitimerad',
+    label: 'apotekare med ansvarsförsäkring',
+  },
+  {
+    value: `${SITE.yearsExperience} år`,
+    label: 'erfarenhet från apotek och vård',
+  },
+  {
+    value: `${SITE.completedAssignments}+`,
+    label: 'genomförda konsultuppdrag',
+  },
+];
+---
+
+<dl class="grid gap-6 sm:grid-cols-3">
+  {badges.map((badge, index) => (
+    <div
+      class="rounded-2xl bg-salva px-7 py-6 text-center"
+      data-reveal
+      style={`--reveal-delay: ${index * 120}ms`}
+    >
+      <dt class="order-2 mt-1.5 text-[0.95rem] leading-snug text-skiffer">{badge.label}</dt>
+      <dd class="order-1 font-display text-3xl font-semibold text-flaska">{badge.value}</dd>
+    </div>
+  ))}
+</dl>
